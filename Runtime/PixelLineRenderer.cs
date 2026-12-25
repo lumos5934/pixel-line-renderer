@@ -8,7 +8,8 @@ using UnityEditor;
 
 namespace LLib.Pixel
 {
-    [ExecuteAlways]
+    [ExecuteAlways,
+    RequireComponent(typeof(SpriteRenderer))]
     public class PixelLineRenderer : MonoBehaviour
     {
         [SerializeField] private Transform[] _points;
@@ -20,16 +21,21 @@ namespace LLib.Pixel
         private readonly List<Vector2Int> _pixelPoints = new List<Vector2Int>();
         private Texture2D _texture;
         private Sprite _sprite;
+        private SpriteRenderer _spriteRenderer;
         private bool _isDirty;
 
         private void LateUpdate()
         {
-            if (!TryGetComponent(out SpriteRenderer spriteRenderer))
+            if (_spriteRenderer == null)
             {
-                return;
+                if (!TryGetComponent(out SpriteRenderer spriteRenderer))
+                {
+                    _spriteRenderer = spriteRenderer;
+                    return;
+                }
             }
 
-            Prepare(spriteRenderer);
+            Prepare(_spriteRenderer);
 
             if (UpdatePixelPoints() || _isDirty)
             {
