@@ -29,10 +29,9 @@ namespace LLib.Pixel
             if (_spriteRenderer == null)
             {
                 if (!TryGetComponent(out SpriteRenderer spriteRenderer))
-                {
-                    _spriteRenderer = spriteRenderer;
                     return;
-                }
+                
+                _spriteRenderer = spriteRenderer;
             }
 
             Prepare(_spriteRenderer);
